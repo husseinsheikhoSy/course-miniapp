@@ -1,0 +1,178 @@
+/* nebula.css — Kaggle "Nebula" look shared by index.html, details.html and dl.html.
+   Colour variables come from theme.js. This file is linked AFTER each page's own <style>, so it wins ties.
+   The ad-flow components (.ax-*) are the Kaggle "How to Access" card + the pinned bottom bar. */
+
+/* ───────── Page background (soft nebula glows + dot grid) ───────── */
+html[data-theme] body{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(0,195,220,.14),transparent 32%),
+    radial-gradient(ellipse at 94% 25%,rgba(111,96,255,.13),transparent 36%),
+    radial-gradient(ellipse at 50% 80%,rgba(0,195,220,.08),transparent 40%),
+    var(--bg);
+  background-attachment:fixed;
+  transition:background .35s ease,color .3s ease;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+  background-image:radial-gradient(rgba(89,119,190,.32) .7px,transparent .7px);
+  background-size:19px 19px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);mask-image:linear-gradient(to bottom,#000,transparent 75%);
+}
+.app-shell{width:min(100%,490px) !important;background:transparent !important;box-shadow:none !important}
+@media (min-width:640px){.app-shell{border-radius:0 !important;overflow:visible !important}}
+
+/* ───────── Header ───────── */
+.top-bar{
+  background:color-mix(in srgb,var(--bg) 78%,transparent) !important;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border) !important;
+}
+.top-bar::after{background:linear-gradient(90deg,transparent,var(--wine-bright),var(--wine),transparent) !important;opacity:.55}
+.icon-btn,.lang-btn,.theme-btn{
+  border-radius:15px !important;border:1px solid var(--border) !important;background:var(--card) !important;color:var(--text);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 22px rgba(var(--sh),.08);
+}
+.icon-btn.on{color:var(--rose);border-color:rgba(var(--ac-r),.5) !important;background:rgba(var(--ac-r),.14) !important}
+.avatar{background:linear-gradient(145deg,#11C9D9,#5266F4 85%) !important;border:1px solid rgba(255,255,255,.45) !important;color:#fff}
+.bal-chip{border:1px solid var(--border) !important;background:var(--card) !important;color:var(--tint)}
+.bal-chip svg{fill:var(--wine-bright) !important}
+.top-title{letter-spacing:-.3px}
+
+/* ───────── Glass surfaces ───────── */
+.course-card,.earn-card,.lb-row,.link-row,.saved-card,.stat,.mini,.latest-card,.wallet,.profile,.prize,.goal-strip,.search,.cat-chip,.skel-card{
+  background:var(--card) !important;border-color:var(--border) !important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.goal-strip,.wallet,.profile,.prize{
+  background:linear-gradient(120deg,rgba(var(--ac),.13),rgba(var(--ac-d),.09)),var(--card) !important;
+  border-color:rgba(var(--ac),.28) !important;
+}
+.lb-row.me{border-color:rgba(var(--ac),.55) !important}
+.pass{box-shadow:var(--shadow);border-color:rgba(var(--ac),.3)}
+.earn-ico,.tl-pts,.pts,.tag.free-tag,.tag.left-tag{background:var(--wine-soft) !important;border-color:rgba(var(--ac),.35) !important;color:var(--tint) !important}
+.tag,.latest-tag{border-color:var(--border)}
+.latest-section,.footer-link{background:transparent !important;border-top:0 !important}
+.latest-section{padding-top:6px}
+.whatsapp-btn{background:var(--card) !important;border:1px solid var(--border) !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-media{border:1px solid rgba(var(--ac),.3) !important;box-shadow:0 18px 40px rgba(var(--sh),.2) !important;border-radius:24px !important}
+.hero-badge{background:linear-gradient(105deg,#43E8E1,#25BFE8 55%,#8B91FF) !important;color:#06182A !important}
+.course-thumb,.latest-thumb{background:linear-gradient(145deg,#11C9D9,#5266F4 85%) !important;border-color:rgba(255,255,255,.35) !important}
+.course-title{letter-spacing:-.4px}
+.meter i,.pips i.on,.pips i.on{background:linear-gradient(90deg,var(--wine-bright),var(--wine)) !important}
+.link-btn{background:linear-gradient(105deg,#43E8E1,#25BFE8 55%,#8B91FF) !important;color:#06182A !important}
+.toast{background:var(--surface-3) !important;border:1px solid var(--border) !important;color:var(--text) !important;
+  box-shadow:0 12px 32px rgba(var(--sh),.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.toast.err{border-color:rgba(255,107,129,.55) !important}
+.skel-line,.skel-thumb{background-image:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 50%,var(--surface-2) 75%) !important;background-size:200% 100%}
+
+/* gradient buttons (same cyan → indigo as Kaggle's “Download Now”) */
+.btn-primary,.btn-gold,.cat-chip.active,.cta-btn{
+  background:linear-gradient(105deg,#43E8E1 0%,#25BFE8 52%,#8B91FF 100%) !important;color:#06182A !important;
+  border:0 !important;box-shadow:0 10px 25px rgba(0,169,220,.25),inset 0 1px 0 rgba(255,255,255,.65) !important;
+}
+.btn-ghost{background:var(--card) !important;border:1px solid var(--border) !important;color:var(--text) !important}
+.btn.btn-primary svg,.btn.btn-gold svg{color:#06182A}
+
+/* bottom tab bar (index) */
+.tabbar{
+  background:color-mix(in srgb,var(--bg) 78%,transparent) !important;border:1px solid var(--border) !important;border-bottom:0 !important;
+  border-radius:25px 25px 0 0;box-shadow:0 -12px 36px rgba(var(--sh),.14);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.tab.active::before{background:linear-gradient(90deg,var(--wine-bright),var(--wine)) !important}
+.tab.active .ico{color:var(--wine-bright)}
+
+/* ═════════════ Kaggle “How to Access” card ═════════════ */
+.ax-card{
+  position:relative;overflow:hidden;margin-top:18px;padding:19px 15px 16px;
+  border:1px solid var(--border);border-radius:25px;
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(241,247,255,.78));
+  box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+html[data-theme="dark"] .ax-card{background:linear-gradient(145deg,rgba(17,34,67,.94),rgba(12,24,49,.9))}
+.ax-card::before{
+  content:"";position:absolute;top:-95px;right:-90px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(49,198,238,.14),transparent 68%);pointer-events:none;
+}
+.ax-card h2{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:850;letter-spacing:-.35px;margin:0 3px 8px}
+.ax-card h2 em{font-style:normal;font-size:12px;font-weight:800;color:var(--wine-bright);padding:5px 9px;border-radius:99px;background:var(--wine-soft)}
+.ax-hint{position:relative;text-align:center;font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 15px}
+.ax-track{display:flex;align-items:center;justify-content:center;width:67%;margin:0 auto 15px}
+.ax-track i{
+  width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:13px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--wine-bright),var(--wine));box-shadow:0 0 0 5px rgba(0,185,215,.09),0 6px 16px rgba(62,111,232,.2);
+  transition:background .3s;
+}
+.ax-track i.done{background:linear-gradient(145deg,#43E6B2,#0EBB91);color:#05271F}
+.ax-track span{height:4px;flex:1;background:linear-gradient(90deg,var(--wine-bright),var(--wine));opacity:.75;border-radius:8px}
+.ax-steps{display:grid;gap:11px;position:relative}
+.ax-step{
+  min-height:91px;display:flex;align-items:center;gap:11px;padding:13px;border-radius:20px;
+  background:rgba(229,239,255,.46);border:1px solid rgba(105,143,207,.17);
+  transition:transform .25s,border-color .25s,background .25s,box-shadow .25s,opacity .25s;
+}
+html[data-theme="dark"] .ax-step{background:rgba(6,15,34,.62);border-color:rgba(125,159,220,.15)}
+.ax-step.active{border-color:rgba(0,185,215,.55);background:linear-gradient(110deg,rgba(0,190,218,.13),rgba(82,102,244,.07));box-shadow:0 10px 26px rgba(0,160,210,.10),inset 0 1px 0 rgba(255,255,255,.2)}
+.ax-step.done{border-color:rgba(17,185,129,.45);background:linear-gradient(110deg,rgba(17,185,129,.12),rgba(0,185,215,.04))}
+.ax-step.failed{border-color:rgba(224,144,47,.6);background:linear-gradient(110deg,rgba(224,144,47,.14),rgba(82,102,244,.04))}
+.ax-step.off{opacity:.58;pointer-events:none}
+.ax-num{
+  box-sizing:border-box;display:flex;flex:0 0 46px;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;line-height:1;
+  font-size:19px;font-weight:850;color:#07182C;
+  background:linear-gradient(145deg,#75F2F0,#29BBD9 60%,#7084FF);box-shadow:0 6px 18px rgba(0,174,216,.23),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.ax-step.off .ax-num{background:linear-gradient(145deg,#DDE5F3,#AAB8D1);color:#5B6882;box-shadow:none}
+.ax-step.done .ax-num{background:linear-gradient(145deg,#43E6B2,#0EBB91);color:#05271F}
+.ax-step.failed .ax-num{background:linear-gradient(145deg,#F5C37A,#E0902F);color:#2A1700}
+.ax-copy{flex:1 1 auto;min-width:0}
+.ax-copy b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;font-weight:800;letter-spacing:-.2px;margin-bottom:4px}
+.ax-copy small{display:block;font-size:11px;line-height:1.45;color:var(--muted)}
+.ax-copy .tl-pts{padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800}
+.ax-go{
+  flex:none;min-width:103px;min-height:46px;padding:10px 12px;border-radius:14px;border:0;white-space:nowrap;
+  font-size:11.5px;font-weight:850;letter-spacing:.1px;color:#04192B;
+  background:linear-gradient(115deg,#43E8E1,#22B9E5 55%,#8290FF);
+  box-shadow:0 8px 18px rgba(0,174,216,.22),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.ax-go:active{transform:scale(.95);filter:brightness(1.08)}
+.ax-go:disabled{opacity:.9;cursor:default}
+.ax-step.off .ax-go{background:linear-gradient(135deg,#DCE4F2,#BFC9DC);color:#6D7890;box-shadow:none}
+.ax-step.done .ax-go{background:transparent;color:var(--success);box-shadow:none}
+.ax-step.failed .ax-go{background:linear-gradient(135deg,#F2B35F,#E0902F);color:#2A1700}
+.ax-meta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px dashed var(--border);font-size:11.5px;font-weight:700}
+.ax-meta .dock-status{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.ax-meta .dock-pts{flex:0 0 auto;color:var(--tint)}
+
+adsgram-task.task{border-radius:22px !important;background:var(--card) !important;border:1px solid var(--border) !important;margin-top:14px !important}
+.success-msg{border-radius:18px !important}
+
+/* ═════════════ Pinned bottom bar (main ad/enroll button + copy link) ═════════════ */
+.dock-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;padding:11px 14px calc(13px + var(--safe-bottom,0px));
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--border);border-bottom:0;border-radius:25px 25px 0 0;
+  box-shadow:0 -12px 36px rgba(var(--sh),.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.dock-in{max-width:490px;margin:0 auto;display:flex;gap:10px}
+.dbtn{height:59px;border-radius:18px;border:0;font-weight:800;font-size:13px;letter-spacing:.1px;cursor:pointer;transition:transform .12s,opacity .2s;font-family:inherit}
+.dbtn:active{transform:scale(.97)}
+.dbtn.main{
+  flex:1.45;font-size:14px;color:#06182A;white-space:nowrap;padding:0 10px;
+  background:linear-gradient(105deg,#43E8E1 0%,#25BFE8 52%,#8B91FF 100%);
+  box-shadow:0 10px 25px rgba(0,169,220,.25),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.dbtn.main:disabled{opacity:.7;cursor:default}
+.dbtn.alt{flex:1;background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:0 7px 18px rgba(var(--sh),.07)}
+.dbtn.alt.locked{opacity:.48}
+.dbtn.main.pulse{animation:nebula-pulse 2.2s ease-in-out infinite}
+@keyframes nebula-pulse{
+  0%,100%{box-shadow:0 10px 25px rgba(0,169,220,.2),inset 0 1px 0 rgba(255,255,255,.65)}
+  50%{box-shadow:0 0 0 6px rgba(0,185,215,.10),0 12px 32px rgba(82,102,244,.3),inset 0 1px 0 rgba(255,255,255,.65)}
+}
+@media(max-width:380px){
+  .ax-step{gap:8px;padding:10px}
+  .ax-num{flex-basis:40px;width:40px;height:40px}
+  .ax-go{min-width:88px;padding:9px 8px;font-size:10.5px}
+  .ax-copy small{font-size:10px}
+  .dbtn{height:55px;font-size:12px}.dbtn.main{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.dbtn.main.pulse{animation:none}}
