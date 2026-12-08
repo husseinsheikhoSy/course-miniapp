@@ -39,6 +39,7 @@
   var FALLBACK_CACHE_KEY = 'ad_fallback_v1';
   var FALLBACK_CACHE_MS = 60000;
   var FALLBACK_WAIT_MS = 2500;
+  var ADSGRAM_SETTLE_MS = 400;           // pause between Adsgram's 'no ad' and the fallback ad
 
   var fallback = 'tads';                 // 'tads' | 'adexium' — owner setting
   var fallbackReady = Promise.resolve();
@@ -68,8 +69,14 @@
       var p;
       try { p = ctrl.show(); } catch (e) { reject({ reason: 'nofill', detail: e }); return; }
       Promise.resolve(p).then(function () { resolve({ source: 'adsgram' }); }, function (err) {
-        // Adsgram: { error:false, done:false } = user closed it early; { error:true, ... } = no fill / playback error
-        if (err && err.error === false) reject({ reason: 'closed', detail: err });
+        // Adsgram rejects with { done, error, state: 'load'|'render'|'playing'|'destroy' }.
+        //  • error:false                      → the user skipped / closed the ad (it WAS on screen)
+        //  • error:true, state render/playing/destroy → the ad was already rendering / playing and then failed
+        //    (its overlay is on screen or being torn down) → NOT a "no ad": never stack the fallback on top of it
+        //  • error:true, state load (or no SDK/controller) → nothing was ever displayed = genuine no-fill
+        var st = err && err.state;
+        var wasShown = !!err && (err.error === false || (err.error === true && st && st !== 'load'));
+        if (wasShown) reject({ reason: 'closed', detail: err });
         else reject({ reason: 'nofill', detail: err });
       });
     });
@@ -220,11 +227,15 @@
       : Promise.reject({ reason: 'nofill', detail: 'no adsgram block' });
 
     return chain.catch(function (err) {
-      if (err && err.reason === 'closed') return Promise.reject(err);        // user saw an ad and closed it
-      return fallbackReady.then(function () {
-        log('Adsgram has no ad → falling back to ' + fallback, err && err.detail);
-        return showFallback(opts, strict, err);
-      });
+      if (err && err.reason !== 'nofill') return Promise.reject(err);        // Adsgram showed an ad (closed / failed mid-play) → no fallback
+      // Only a genuine Adsgram no-fill gets here. Wait for the setting, then a short beat so Adsgram's
+      // own UI is fully gone before the fallback service draws anything.
+      return fallbackReady
+        .then(function () { return new Promise(function (r) { setTimeout(r, ADSGRAM_SETTLE_MS); }); })
+        .then(function () {
+          log('Adsgram has no ad → falling back to ' + fallback, err && err.detail);
+          return showFallback(opts, strict, err);
+        });
     }).then(function (r) { release(); return r; }, function (e) { release(); return Promise.reject(e); });
   }
 
